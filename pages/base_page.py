@@ -17,9 +17,7 @@ class BasePage:
     def open_page(self, page_url):
         self.driver.get(page_url)
 
-    @allure.step('Ищем текст элемента')
-    def get_text(self, locator):
-        return self.find_element(locator).text
+
 
     @allure.step('Ожидание загрузки элемента')
     def wait_for_load_element(self, locator):
