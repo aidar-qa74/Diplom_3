@@ -1,0 +1,1 @@
+{"uuid": "3475db6e-a76a-413f-a4fa-0d2cec9a2250", "children": ["3e978a3d-3083-48d3-8204-40e7b74f9c12"], "befores": [{"name": "cabinet", "status": "passed", "start": 1796915195712, "stop": 1796915195712}], "afters": [{"name": "cabinet::<lambda>", "start": 1796915199387}], "start": 1796915195712, "stop": 1796915199387}

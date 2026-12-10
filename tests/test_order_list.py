@@ -1,4 +1,4 @@
-import time
+
 
 import allure
 import pytest
@@ -31,7 +31,7 @@ class TestOrderList:
     @pytest.mark.parametrize('counter', [OrderPageLocators.TOTAL_ORDER_COUNT, OrderPageLocators.DAILY_ORDER_COUNT])
     def test_today_orders_counter(self, pages, login, counter):
 
-        time.sleep(3)
+        
         pages.click_on_orders_list_button()
         prev_counter_value = pages.get_total_order_count_daily(counter)
         pages.click_constructor_button() 

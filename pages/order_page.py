@@ -3,7 +3,6 @@ from locators.order_page_locators import OrderPageLocators
 
 from pages.base_page import BasePage
 
-from Urls import Urls
 
 
 class OrderPage(BasePage):
@@ -33,7 +32,8 @@ class OrderPage(BasePage):
     @allure.step('Ищем номер заказа в ленте заказов')
     def is_order_id_found_at_feed(self, order_number):
         self.wait_for_load_element(OrderPageLocators.ALL_ORDERS_AT_FEED)
-        return order_number in self.driver.find_element(*OrderPageLocators.ALL_ORDERS_AT_FEED).text
+        return order_number in self.get_actually_text(OrderPageLocators.ALL_ORDERS_AT_FEED)
+    
        
 
    

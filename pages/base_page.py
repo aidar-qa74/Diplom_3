@@ -17,6 +17,10 @@ class BasePage:
     def open_page(self, page_url):
         self.driver.get(page_url)
 
+    @allure.step('Ищем текст элемента')
+    def get_text(self, locator):
+        return self.find_element(locator).text
+
     @allure.step('Ожидание загрузки элемента')
     def wait_for_load_element(self, locator):
         return WebDriverWait(self.driver, 20).until(expected_conditions.visibility_of_element_located(locator))
@@ -94,3 +98,20 @@ class BasePage:
         };
         dragAndDrop(arguments[0], arguments[1]);
     """
+    @allure.step('Перетащить элемент')
+    def drag_and_drop_on_element(self, locator_one, locator_two):
+        self.wait_for_load_element(locator_one)
+        self.wait_for_load_element(locator_two)
+        draggable = self.find_element(locator_one)
+        droppable = self.find_element(locator_two)
+        if self.is_firefox:
+            # Firefox не отрабатывает HTML5 drag-and-drop через ActionChains
+            self.driver.execute_script(self.HTML5_DRAG_SCRIPT, draggable, droppable)
+        else:
+            ActionChains(self.driver).drag_and_drop(draggable, droppable).perform()
+
+    @allure.step('Получаем ссылку')
+    def get_current_url(self):
+        return self.driver.current_url
+    
+    

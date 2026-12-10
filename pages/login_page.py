@@ -35,8 +35,9 @@ class LoginPage(BasePage):
         self.set_email_field(data_test_acc.test_user_login)
         self.set_password_field(data_test_acc.test_user_password)
         self.click_login_button()
+        self.wait_for_element_to_be_clickable(MainPageLocators.MAKE_ORDER_BUTTON)
 
     @allure.step('Проверяем переход на страницу Авторизации')
     def check_switch_on_login_page(self):
         self.wait_for_load_element(LoginPageLocators.LOGIN_TEXT)
-        return self.driver.current_url
+        return self.current_url

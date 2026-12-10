@@ -17,4 +17,5 @@ class CabinetPage(BasePage):
     @allure.step('Ищем номер заказа в истории заказов')
     def is_order_id_found_at_history(self, order_number):
         self.wait_for_load_element(CabinetPageLocators.ALL_ORDERS_AT_HISTORY)
-        return order_number in self.driver.find_element(*CabinetPageLocators.ALL_ORDERS_AT_HISTORY).text
+        return order_number in self.get_actually_text(CabinetPageLocators.ALL_ORDERS_AT_HISTORY)
+   

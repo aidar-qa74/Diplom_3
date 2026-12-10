@@ -1,9 +1,9 @@
 import allure
-from selenium.webdriver import ActionChains
 
 from locators.base_page_locators import BasePageLocators
 from locators.main_page_locators import MainPageLocators
 from locators.order_page_locators import OrderPageLocators
+
 
 from pages.base_page import BasePage
 
@@ -37,18 +37,7 @@ class MainPage(BasePage):
     def get_ingredient_count(self):
         return int(self.get_actually_text(MainPageLocators.SAUCE_COUNTER))
 
-    @allure.step('Перетащить элемент')
-    def drag_and_drop_on_element(self, locator_one, locator_two):
-        self.wait_for_load_element(locator_one)
-        self.wait_for_load_element(locator_two)
-        draggable = self.driver.find_element(*locator_one)
-        droppable = self.driver.find_element(*locator_two)
-        if self.is_firefox:
-            # Firefox не отрабатывает HTML5 drag-and-drop через ActionChains
-            self.driver.execute_script(self.HTML5_DRAG_SCRIPT, draggable, droppable)
-        else:
-            ActionChains(self.driver).drag_and_drop(draggable, droppable).perform()
-
+   
     @allure.step('Добавить ингридиент в заказ')
     def add_sauce_to_order(self):
         self.wait_for_element_to_be_clickable(MainPageLocators.SAUCE_INGREDIENT)
@@ -61,12 +50,13 @@ class MainPage(BasePage):
 
     @allure.step('Кликаем на кнопку "Оформить заказ"')
     def click_on_orders_button(self):
+        self.wait_for_element_to_be_clickable(MainPageLocators.MAKE_ORDER_BUTTON)
         self.click_element(MainPageLocators.MAKE_ORDER_BUTTON)
 
     @allure.step('Получаем номер заказа из окна подтверждения')
     def get_with_order_id(self):
         element = self.wait_for_load_element(OrderPageLocators.ORDER_ID_NUMBER)
-        return element.text.strip().lstrip('#0') or '0'
+        return element.text.strip().lstrip('0')
 
     @allure.step('Кликаем на крестик в окне с идентификатором заказа')
     def click_close_modal_order(self):
@@ -85,12 +75,12 @@ class MainPage(BasePage):
     @allure.step('Получаем номер заказа в разделе "В работе"')
     def get_user_order_in_progress(self):
         text = self.get_actually_text(OrderPageLocators.NUMBER_IN_PROGRESS)
-        return text.strip().lstrip('#0') or '0'
-    
+        return text.strip().lstrip('0') or '0'
+  
     @allure.step('Проверяем, что открылось окно с идентификатором заказа')
     def check_show_window_with_order_id(self):
         self.wait_for_load_element(OrderPageLocators.ORDER_ID_NUMBER)
-    
+
     @allure.step('Получаем значение счётчика выполненных заказов')
     def get_total_order_count_daily(self, counter):
         element = self.wait_for_load_element(counter)
@@ -98,9 +88,10 @@ class MainPage(BasePage):
 
     @allure.step('Собираем заказ: булочка и соус')
     def add_ingredients_to_order(self):
+    
         self.drag_and_drop_on_element(MainPageLocators.BUN_INGREDIENT,
                                       MainPageLocators.ORDER_BASKET)
         self.drag_and_drop_on_element(MainPageLocators.SAUCE_INGREDIENT,
                                       MainPageLocators.ORDER_BASKET)
 
-   
+  
